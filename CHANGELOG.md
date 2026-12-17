@@ -13,5 +13,15 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the MiniMax integration, created from the Gladys JavaScript template.
+- MiniMax AI provider (`type: "ai"`, cloud): Gladys chat, intent routing, scenes and weekly digest can run on MiniMax models. Settings: API key, region, model, fast model, temperature, timeout; "Test the connection" action.
+- Documentation in English, French, German and Spanish, and a cover image.
+
+### Changed
+
+- The SDK is already at its latest version (0.16.1): no upgrade needed.
+
+### Removed
+
+- The template demo code (devices, weather driver, scene triggers/actions, widgets).
 
 [Unreleased]: https://github.com/gboulvin/gladys-minimax/commits/main

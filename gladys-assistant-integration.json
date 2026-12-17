@@ -1,179 +1,168 @@
 {
   "manifest_version": 1,
-  "type": "device",
+  "type": "ai",
   "name": "MiniMax",
   "description": {
-    "en": "Modèles MiniMax",
-    "fr": "Intégration MiniMax pour Gladys Assistant.",
-    "de": "MiniMax-Integration für Gladys Assistant.",
-    "es": "Integración de MiniMax para Gladys Assistant."
+    "en": "Use MiniMax models as the AI behind your Gladys assistant",
+    "fr": "Utilisez les modèles MiniMax comme IA de votre assistant Gladys",
+    "de": "MiniMax-Modelle als KI hinter Ihrem Gladys-Assistenten nutzen",
+    "es": "Usa los modelos MiniMax como la IA de tu asistente Gladys"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-minimax:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-minimax/main/cover.png",
   "categories": ["assistants"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
-      "key": "intro",
-      "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "key": "api_key",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "en": "API key",
+        "fr": "Clé d'API",
+        "de": "API-Schlüssel",
+        "es": "Clave de API"
       },
-      "links": [
+      "description": {
+        "en": "Your MiniMax platform API key.",
+        "fr": "Votre clé d'API de la plateforme MiniMax.",
+        "de": "Ihr API-Schlüssel der MiniMax-Plattform.",
+        "es": "Tu clave de API de la plataforma MiniMax."
+      }
+    },
+    {
+      "key": "region",
+      "type": "select",
+      "required": false,
+      "default": "international",
+      "label": {
+        "en": "Region",
+        "fr": "Région",
+        "de": "Region",
+        "es": "Región"
+      },
+      "options": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "value": "international",
+          "label": {
+            "en": "International",
+            "fr": "International",
+            "de": "International",
+            "es": "Internacional"
+          }
+        },
+        {
+          "value": "china",
+          "label": {
+            "en": "China",
+            "fr": "Chine",
+            "de": "China",
+            "es": "China"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "model",
+      "type": "text",
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": "MiniMax-M2",
+      "label": {
+        "en": "Model",
+        "fr": "Modèle",
+        "de": "Modell",
+        "es": "Modelo"
+      },
+      "description": {
+        "en": "Model used for conversations and scenes.",
+        "fr": "Modèle utilisé pour les conversations et les scènes.",
+        "de": "Modell für Unterhaltungen und Szenen.",
+        "es": "Modelo usado para conversaciones y escenas."
+      },
+      "placeholder": {
+        "en": "e.g. MiniMax-M2",
+        "fr": "ex. MiniMax-M2",
+        "de": "z. B. MiniMax-M2",
+        "es": "p. ej. MiniMax-M2"
+      }
     },
     {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
-      },
+      "key": "fast_model",
+      "type": "text",
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": "MiniMax-M2",
+      "label": {
+        "en": "Fast model",
+        "fr": "Modèle rapide",
+        "de": "Schnelles Modell",
+        "es": "Modelo rápido"
+      },
+      "description": {
+        "en": "Model used to route requests (answers must be quick).",
+        "fr": "Modèle utilisé pour router les demandes (réponse rapide requise).",
+        "de": "Modell zum Weiterleiten von Anfragen (schnelle Antwort nötig).",
+        "es": "Modelo usado para enrutar solicitudes (respuesta rápida)."
+      },
+      "placeholder": {
+        "en": "e.g. MiniMax-M2",
+        "fr": "ex. MiniMax-M2",
+        "de": "z. B. MiniMax-M2",
+        "es": "p. ej. MiniMax-M2"
+      }
+    },
+    {
+      "key": "temperature",
+      "type": "number",
+      "required": false,
+      "default": 0.7,
+      "min": 0.01,
+      "max": 1,
+      "label": {
+        "en": "Temperature",
+        "fr": "Température",
+        "de": "Temperatur",
+        "es": "Temperatura"
+      },
+      "description": {
+        "en": "Creativity of the answers, from 0.01 to 1.",
+        "fr": "Créativité des réponses, de 0,01 à 1.",
+        "de": "Kreativität der Antworten, von 0,01 bis 1.",
+        "es": "Creatividad de las respuestas, de 0,01 a 1."
+      }
+    },
+    {
+      "key": "timeout_seconds",
+      "type": "number",
+      "required": false,
+      "default": 90,
+      "min": 5,
+      "max": 110,
+      "label": {
+        "en": "Timeout (s)",
+        "fr": "Délai maximal (s)",
+        "de": "Zeitlimit (s)",
+        "es": "Tiempo límite (s)"
+      },
+      "description": {
+        "en": "How long to wait for MiniMax before giving up.",
+        "fr": "Durée d’attente de MiniMax avant abandon.",
+        "de": "Wartezeit auf MiniMax vor dem Abbruch.",
+        "es": "Tiempo de espera de MiniMax antes de abandonar."
+      }
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
-    }
-  ],
-  "scene_triggers": [
-    {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
-      "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
-      },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
-        }
-      ],
-      "variables": [
-        {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
-        }
-      ]
-    }
-  ],
-  "scene_actions": [
-    {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
-      },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
-      "outputs": [
-        {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
-        }
-      ]
-    }
-  ],
-  "widgets": [
-    {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
-      },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "key": "test_connection",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      }
     }
   ]
 }

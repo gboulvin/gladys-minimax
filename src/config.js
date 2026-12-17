@@ -1,30 +1,19 @@
-// -----------------------------------------------------------------------------
-// Integration configuration.
-//
-// The configuration is filled in by the user in Gladys, from the `config_schema`
-// declared in `gladys-assistant-integration.json`. The SDK fetches it for you
-// (`gladys.getConfig()`) and notifies you of every change through
-// `gladys.onConfigUpdated()`.
-//
-// This module only provides defaults and normalizes the received object, so the
-// rest of the code never has to deal with `undefined`.
-// -----------------------------------------------------------------------------
+// Configuration: defaults mirror the `default` values of the manifest
+// `config_schema`; normalizeConfig coerces what a form may send as strings.
 
-// Defaults: they MUST stay consistent with the `default` values declared in the
-// `config_schema` of the manifest.
 export const DEFAULT_CONFIG = {
-  latitude: 48.8566, // Paris
-  longitude: 2.3522,
-  unit: 'celsius', // 'celsius' | 'fahrenheit'
-  // Seconds between two reads of the polled sensors. Gladys polls at most once
-  // a minute: slower intervals are applied by skipping polls (see
-  // createPoller in src/devices/index.js).
-  poll_frequency: 300,
-  // Reserved key (NOT in config_schema): because the manifest declares both
-  // 'local' and 'cloud' in its `transports` field, Gladys shows a standard
-  // "Prefer the local connection" toggle and sends the user's choice here.
-  // Read-only for the integration; defaults to true.
-  GLADYS_PREFER_LOCAL: true,
+  region: 'international', // 'international' | 'china'
+  model: 'MiniMax-M2',
+  fast_model: 'MiniMax-M2',
+  temperature: 0.7,
+  timeout_seconds: 90,
+};
+
+const REGIONS = ['international', 'china'];
+
+const num = (value, fallback) => {
+  const n = Number(value);
+  return value === undefined || value === null || value === '' || Number.isNaN(n) ? fallback : n;
 };
 
 /**
@@ -33,13 +22,15 @@ export const DEFAULT_CONFIG = {
  */
 export function normalizeConfig(raw = {}) {
   return {
-    ...DEFAULT_CONFIG,
-    ...raw,
-    // Force the types: config may arrive as strings from a form.
-    latitude: Number(raw.latitude ?? DEFAULT_CONFIG.latitude),
-    longitude: Number(raw.longitude ?? DEFAULT_CONFIG.longitude),
-    poll_frequency: Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency),
-    // The preference is a boolean; anything but an explicit false means true.
-    GLADYS_PREFER_LOCAL: raw.GLADYS_PREFER_LOCAL !== false,
+    api_key: typeof raw.api_key === 'string' ? raw.api_key.trim() : '',
+    region: REGIONS.includes(raw.region) ? raw.region : DEFAULT_CONFIG.region,
+    model: String(raw.model || DEFAULT_CONFIG.model).trim(),
+    fast_model: String(raw.fast_model || DEFAULT_CONFIG.fast_model).trim(),
+    temperature: Math.min(1, Math.max(0.01, num(raw.temperature, DEFAULT_CONFIG.temperature))),
+    // Gladys bounds the ack at 120 s: stay under it.
+    timeout_seconds: Math.min(
+      110,
+      Math.max(5, num(raw.timeout_seconds, DEFAULT_CONFIG.timeout_seconds)),
+    ),
   };
 }
