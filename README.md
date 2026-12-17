@@ -1,8 +1,8 @@
 # MiniMax
 
-Modèles MiniMax
+Use MiniMax models as the AI provider of Gladys Assistant (chat, intent routing, scenes). Cloud, API key required.
 
-_Intégration MiniMax pour Gladys Assistant._
+_Utilisez les modèles MiniMax comme fournisseur d'IA de Gladys Assistant._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 

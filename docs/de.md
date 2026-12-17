@@ -1,21 +1,21 @@
 # MiniMax
 
-MiniMax-Integration für Gladys Assistant.
+Nutzen Sie [MiniMax](https://www.minimax.io)-Modelle als KI hinter Ihrem Gladys-Assistenten (Chat, Intent-Routing, Szenen, Wochenzusammenfassung). Cloud-Dienst: Internetverbindung und ein MiniMax-API-Schlüssel sind erforderlich.
 
 ## Installation
 
 1. Öffnen Sie in Gladys **Integrationen** und dann den Store für externe Integrationen.
 2. Suchen Sie **MiniMax** und klicken Sie auf **Installieren**.
-3. Warten Sie, bis der Container gestartet ist: Die Integration erscheint in der Liste.
+3. Warten Sie, bis der Container gestartet ist.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Fügen Sie im Tab **Konfiguration** Ihren **API-Schlüssel** ein (auf der MiniMax-Plattform erstellt), wählen Sie die **Region** (International oder China), dann das **Modell** und das **schnelle Modell** (zum Weiterleiten von Anfragen). Klicken Sie auf **Verbindung testen**. Wählen Sie danach in den KI-Einstellungen von Gladys MiniMax als KI-Anbieter aus.
 
 ## Verwendung
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Nach der Auswahl gehen alle KI-Anfragen Ihrer Gladys-Instanz an MiniMax. Diese Integration hat keine Geräte, Szenen-Auslöser, Szenen-Aktionen oder Widgets: Gladys bietet sie für KI-Anbieter nicht an.
 
-## Hilfe
+## Datenschutz
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-minimax/issues).
+MiniMax sieht Ihre Chat-Nachrichten, den Verlauf und die Zustände der Geräte, die der Assistent liest. Wählen Sie es nur, wenn Sie das akzeptieren. Der API-Schlüssel wird von Gladys gespeichert und nie in die Logs geschrieben.
