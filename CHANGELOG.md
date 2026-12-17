@@ -20,6 +20,10 @@ the notes of the version's GitHub Release.
 
 - The SDK is already at its latest version (0.16.1): no upgrade needed.
 
+### Fixed
+
+- Manifest: the `model` and `fast_model` settings use the `string` type (`text` is not a valid `config_schema` type), which the store check rejected.
+
 ### Removed
 
 - The template demo code (devices, weather driver, scene triggers/actions, widgets).
