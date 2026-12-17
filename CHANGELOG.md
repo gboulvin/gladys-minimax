@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-17
+
 ### Added
 
 - First version of the MiniMax integration, created from the Gladys JavaScript template.
@@ -28,4 +30,5 @@ the notes of the version's GitHub Release.
 
 - The template demo code (devices, weather driver, scene triggers/actions, widgets).
 
-[Unreleased]: https://github.com/gboulvin/gladys-minimax/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-minimax/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-minimax/releases/tag/v1.1.0
