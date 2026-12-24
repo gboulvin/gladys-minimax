@@ -1,6 +1,6 @@
 {
   "name": "gladys-minimax",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "MiniMax AI provider integration for Gladys Assistant.",
   "type": "module",
